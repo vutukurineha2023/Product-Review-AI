@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "productreview-ai"
+version = "1.0.0"
+description = "Generative-AI product feedback intelligence: Firecrawl + NLP + Memento memory + LLM"
+requires-python = ">=3.10"
+dependencies = ["pandas>=2.0", "numpy>=1.24", "scikit-learn>=1.3", "requests>=2.31", "PyYAML>=6.0", "python-dotenv>=1.0", "joblib>=1.3"]
+
+[project.optional-dependencies]
+dashboard = ["streamlit>=1.36", "matplotlib>=3.7", "flask>=3.0"]
+dev = ["pytest>=7.4"]
+
+[project.scripts]
+prai = "productreview_ai.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+productreview_ai = ["intelligence/prompts/*.md", "dashboard/template.html"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

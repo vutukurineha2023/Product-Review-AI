@@ -1,0 +1,17 @@
+# core
+pandas>=2.0
+numpy>=1.24
+scikit-learn>=1.3
+requests>=2.31
+PyYAML>=6.0
+python-dotenv>=1.0
+joblib>=1.3
+# dashboard + web app
+flask>=3.0
+streamlit>=1.36
+matplotlib>=3.7
+# tests
+pytest>=7.4
+# optional
+# firecrawl-py>=4.0   # not required: the project calls the Firecrawl v2 REST API directly
+# neo4j / Node.js      # only for memory.backend: memento_mcp (npx @gannonh/memento-mcp)

@@ -1,0 +1,34 @@
+# Full stack: PostgreSQL + FastAPI backend + Next.js frontend
+#   docker compose up --build      ->  http://localhost:3000
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: prai
+      POSTGRES_PASSWORD: prai
+      POSTGRES_DB: productreview
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U prai"]
+      interval: 5s
+      retries: 10
+  backend:
+    build: { context: ., dockerfile: backend/Dockerfile }
+    environment:
+      DATABASE_URL: postgresql://prai:prai@db:5432/productreview
+      CORS_ORIGINS: http://localhost:3000
+      FIRECRAWL_API_KEY: ${FIRECRAWL_API_KEY:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+    volumes: [backend-data:/repo/backend/data]
+    ports: ["8000:8000"]
+    depends_on: { db: { condition: service_healthy } }
+  frontend:
+    build: { context: frontend, args: { NEXT_PUBLIC_API_URL: http://localhost:8000 } }
+    ports: ["3000:3000"]
+    depends_on: [backend]
+volumes:
+  pgdata:
+  backend-data:
